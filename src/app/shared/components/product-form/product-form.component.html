@@ -1,0 +1,25 @@
+<div class="card mt-4 mb-3">
+    <div class="card-body">
+        <form #productForm="ngForm" (ngSubmit)="onAddProduct()">
+
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input type="text" ngModel required name="productName" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="brand">Brand</label>
+                <input type="text" ngModel required name="brand" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="text" ngModel required name="price" class="form-control">
+            </div>
+
+            <button *ngIf="!isInEditMode" mat-raised-button color="primary" type="submit" class="w-100">Add Product</button>
+            <button *ngIf="isInEditMode" mat-raised-button color="warn" type="button" class="w-100" (click)="onUpdateproduct()"> Update Product</button>
+
+        </form>
+    </div>
+</div>

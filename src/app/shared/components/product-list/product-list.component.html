@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="row">
+        <div class="card mt-4" *ngIf="getAllProducts.length > 0; else Nodata">
+            <div class="card-body">
+                <div class="table-responsive">
+
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Sr No</th>
+                                <th>Product Name</th>
+                                <th>Brand</th>
+                                <th>price</th>
+                                <th>Edit</th>
+                                <th>Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let product of getAllProducts; let i = index; trackBy TrackByFun">
+                                <td>{{i+1}}</td>
+                                <td>{{product.productName}}</td>
+                                <td>{{product.brand}}</td>
+                                <td>{{product.price}}</td>
+                                <td>
+                                    <button mat-mini-fab color="primary" (click)="onEditProduct(product)">
+                                        <mat-icon>edit</mat-icon>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button mat-mini-fab color="warn" (click)="onRemoveProduct(product.productId)">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #Nodata>
+    <p alert alert-info>No Data....!!!!</p>
+</ng-template>
